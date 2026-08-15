@@ -51,12 +51,6 @@ Whether the NOOP rewrite hides a record depends on whether the specific parser a
 1. Check for the presence of the malicious tool itself by inspecting eBPF attach points using `bpftool`.
 2. Cross-validate with unaffected tools, such as `netstat` and other tools that read directly from the kernel side, or any `SOCK_DIAG` dumper that does not validate `nlmsg_seq`.
 
-## Summary
-
-Due to eBPF's inherent limitations, handling `ss` in a pure eBPF rootkit is quite difficult. Among previously open-sourced projects of this kind, none except VoidLink and nysm implemented hiding of `ss` socket enumeration.
-
-This article presents a clean, CO-RE-free primitive for `ss` hiding that is simpler and less error-prone than VoidLink / nysm's swallowing, and it likewise covers all `iproute2` tools.
-
 ## Disclaimer
 
 - For security research purposes only. The hooks and rewriting steps described are for conceptual illustration; do not reproduce them on systems you are not authorized to access.

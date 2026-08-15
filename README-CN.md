@@ -51,12 +51,6 @@ NOOP 改写能否让记录消失，取决于具体解析器是否主动忽略 NO
 1. 从 eBPF 附着点排查恶意工具本身是否存在，使用 `bpftool`。
 2. 用不受影响的工具交叉验证，如 `netstat` 等直接从内核侧读的工具，或者任何不做 `nlmsg_seq` 校验的 `SOCK_DIAG` dumper.
 
-## 总结
-
-由于 eBPF 本身限制，纯 eBPF rootkit 处理 `ss` 是比较难办的。此前源代码公开的此类项目中，除 VoidLink 和 nysm 外全部未实现 `ss` socket 枚举隐藏。
-
-本文给出 `ss` 隐藏的一个干净且无需 CO-RE 的原语，比 VoidLink / nysm 的 swallowing 更简单、更不易出错，同样覆盖所有 `iproute2` 工具。
-
 ## 免责声明
 
 - 仅面向安全研究目的，描述的 hook 与改写步骤仅为原理说明，请勿在未获授权的系统上复现。
